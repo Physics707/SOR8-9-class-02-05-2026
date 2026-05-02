@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СОР№8 "Атомное ядро" 9 кл</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--cyan:#00e5ff;--cyan-dim:#00b8d4;--bg:#0a0a12;--bg2:#12121f;--bg3:#1a1a2e;--text:#e0e0e0;--text-dim:#888;--red:#ff1744;--yellow:#ffd600;--blue:#2979ff;--green:#00e676;}
+@font-face{font-family:sys;src:local("Segoe UI"),local("Roboto"),local("Helvetica Neue"),local("Arial");}
+body{font-family:'sys',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;overflow-x:hidden;}
+.screen{display:none;width:100%;max-width:680px;animation:fadeIn .4s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px var(--cyan),0 0 20px rgba(0,229,255,.25);}50%{box-shadow:0 0 14px var(--cyan),0 0 35px rgba(0,229,255,.45);}}
+@keyframes glow{0%,100%{text-shadow:0 0 6px var(--cyan);}50%{text-shadow:0 0 14px var(--cyan),0 0 28px rgba(0,229,255,.35);}}
+h1{font-size:1.6rem;text-align:center;margin-bottom:24px;color:var(--cyan);animation:glow 3s ease-in-out infinite;}
+h2{font-size:1.2rem;margin-bottom:16px;color:var(--cyan);}
+.card{background:var(--bg2);border:1px solid rgba(0,229,255,.15);border-radius:14px;padding:28px 24px;margin-bottom:16px;}
+label{display:block;margin-bottom:6px;color:var(--text-dim);font-size:.85rem;letter-spacing:.3px;}
+input[type="text"],select{width:100%;padding:12px 14px;background:var(--bg3);border:1px solid rgba(0,229,255,.2);border-radius:8px;color:var(--text);font-size:1rem;outline:none;transition:border-color .25s,box-shadow .25s;caret-color:var(--cyan);}
+input[type="text"]:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(0,229,255,.3);}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300e5ff' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.form-group{margin-bottom:18px;}
+.btn{display:block;width:100%;padding:14px;background:transparent;border:2px solid var(--cyan);color:var(--cyan);font-size:1rem;font-weight:600;border-radius:10px;cursor:pointer;transition:all .25s;letter-spacing:.5px;text-align:center;}
+.btn:hover:not(:disabled){background:var(--cyan);color:var(--bg);box-shadow:0 0 18px rgba(0,229,255,.4);}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn.active-btn{animation:pulse 2s ease-in-out infinite;}
+.disclaimer-text{font-size:.9rem;line-height:1.7;color:var(--text-dim);margin-bottom:18px;}
+.disclaimer-text b{color:var(--text);}
+.check-row{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.check-row input[type="checkbox"]{accent-color:var(--cyan);width:18px;height:18px;cursor:pointer;}
+.check-row span{font-size:.9rem;cursor:pointer;}
+.progress-wrap{width:100%;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin-bottom:20px;}
+.progress-bar{height:100%;border-radius:4px;transition:width 1s linear,background .4s ease;}
+.timer-text{text-align:right;font-size:.8rem;color:var(--text-dim);margin-bottom:6px;font-variant-numeric:tabular-nums;}
+.question-num{font-size:.8rem;color:var(--cyan-dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;}
+.question-text{font-size:1.05rem;line-height:1.6;margin-bottom:20px;color:var(--text);}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.option{padding:14px 16px;background:var(--bg3);border:1px solid rgba(0,229,255,.12);border-radius:10px;cursor:pointer;transition:all .2s;font-size:.95rem;line-height:1.4;}
+.option:hover{border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.06);}
+.option.selected{border-color:var(--cyan);background:rgba(0,229,255,.12);box-shadow:0 0 10px rgba(0,229,255,.2);color:var(--cyan);}
+.calc-input{width:100%;max-width:200px;padding:12px 14px;background:var(--bg3);border:1px solid rgba(0,229,255,.2);border-radius:8px;color:var(--cyan);font-size:1.2rem;text-align:center;outline:none;caret-color:var(--cyan);transition:border-color .25s,box-shadow .25s;}
+.calc-input:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(0,229,255,.3);}
+.text-input{width:100%;min-height:100px;padding:14px;background:var(--bg3);border:1px solid rgba(0,229,255,.2);border-radius:10px;color:var(--text);font-size:.95rem;line-height:1.5;outline:none;resize:vertical;caret-color:var(--cyan);transition:border-color .25s,box-shadow .25s;font-family:inherit;}
+.text-input:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(0,229,255,.3);}
+.q-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.badge-theory{background:rgba(41,121,255,.15);color:var(--blue);border:1px solid rgba(41,121,255,.3);}
+.badge-calc{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.3);}
+.badge-explain{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.3);}
+.badge-graph{background:rgba(255,23,68,.12);color:var(--red);border:1px solid rgba(255,23,68,.3);}
+.hint{font-size:.8rem;color:var(--text-dim);margin-top:8px;font-style:italic;}
+.cheat-overlay{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:20px;text-align:center;padding:20px;}
+.cheat-overlay.active{display:flex;}
+.cheat-overlay h2{color:var(--red);font-size:1.8rem;animation:glow 1s ease-in-out infinite;}
+.cheat-overlay p{color:var(--text-dim);font-size:1rem;}
+#resultUI{display:none !important;}
+.loading-spinner{width:40px;height:40px;border:3px solid var(--bg3);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media(max-width:600px){
+  .card{padding:20px 16px;border-radius:10px;}
+  h1{font-size:1.3rem;}
+  .question-text{font-size:.95rem;}
+  .option{padding:12px 14px;font-size:.9rem;}
+  .btn{padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<div id="regScreen" class="screen active">
+  <div class="card">
+    <h1>СОР№8 "Атомное ядро" 9 кл</h1>
+    <div class="form-group"><label for="fiInput">Фамилия и Имя</label><input type="text" id="fiInput" placeholder=" " autocomplete="off"></div>
+    <div class="form-group"><label for="classSelect">Класс</label><select id="classSelect"><option value="" disabled selected>Выберите класс</option><option value="9Б">9Б</option><option value="9Е">9Е</option><option value="9Ж">9Ж</option><option value="9З">9З</option><option value="9И">9И</option></select></div>
+    <div class="form-group"><label for="varSelect">Вариант</label><select id="varSelect"><option value="" disabled selected>Выберите вариант</option><option value="1">Вариант 1</option><option value="2">Вариант 2</option></select></div>
+    <button class="btn" id="regBtn" disabled>Продолжить</button>
+  </div>
+</div>
+
+<div id="discScreen" class="screen">
+  <div class="card">
+    <h2>⚠ Правила проведения теста</h2>
+    <div class="disclaimer-text"><b>Внимательно прочитайте:</b><br><br>• Тест содержит <b>17 вопросов</b> по темам: ядерное взаимодействие, дефект масс, энергия связи, деление и синтез ядер, цепная реакция, ядерный реактор, закон радиоактивного распада, радиоизотопы, защита от радиации, элементарные частицы.<br>• На каждый вопрос отводится <b>90 секунд</b>. При истечении времени — автоматический переход.<br>• <b>Запрещено</b> сворачивать окно браузера, переключаться на другие вкладки.<br>• При обнаружении переключения тест будет <b>немедленно завершён</b>.<br>• Кнопки «Назад» нет. Ответы не отображаются.<br>• Расчётные задачи — ввод <b>целого числа</b>.<br>• Вопросы «Объясните» и «Графические» оцениваются по ключевым смысловым блокам.</div>
+    <div class="check-row"><input type="checkbox" id="agreeCheck"><label for="agreeCheck" style="margin:0">Я ознакомлен(а) и согласен(на) с правилами</label></div>
+    <button class="btn" id="startBtn" disabled>Начать тест</button>
+  </div>
+</div>
+
+<div id="quizScreen" class="screen">
+  <div class="card" id="quizCard">
+    <div class="timer-text" id="timerText">90 с</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="questionArea"></div>
+    <button class="btn" id="nextBtn" disabled>Далее</button>
+  </div>
+</div>
+
+<div id="endScreen" class="screen">
+  <div class="card" style="text-align:center;">
+    <div class="loading-spinner" id="endSpinner"></div>
+    <h2 id="endTitle">Завершение…</h2>
+    <p id="endMsg" style="color:var(--text-dim);margin-top:8px;">Результаты отправляются</p>
+  </div>
+</div>
+
+<div id="resultUI"><span id="resFI"></span><span id="resClass"></span><span id="resVar"></span><span id="resScore"></span><span id="resType"></span><span id="resJSON"></span></div>
+
+<div class="cheat-overlay" id="cheatOverlay"><h2>⛔ ТЕСТ ЗАВЕРШЁН</h2><p>Обнаружено переключение вкладки / сворачивание окна.</p><p>Результаты зафиксированы.</p></div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-4e4zXyfA4jkfAVHC7hq5rJ9YL-2FxXlpGCrdU6tk9Y_QczOVT_WioB4UDD9Hqy_j/exec'; // ← ВСТАВЬТЕ ССЫЛКУ
+const TIMER_SECONDS = 90;
+
+const questions = {
+  1: [
+    {type:'theory',text:'Что такое дефект масс атомного ядра?',options:['Разность суммы масс свободных нуклонов и массы образовавшегося ядра','Масса всех электронов в атоме','Разность масс нейтрона и протона','Масса ядра, умноженная на скорость света'],correct:0},
+    {type:'theory',text:'Какие частицы называют нуклонами?',options:['Электроны и протоны','Протоны и нейтроны','Нейтроны и электроны','Фотоны и нейтроны'],correct:1},
+    {type:'theory',text:'Что такое цепная ядерная реакция?',options:['Реакция, в которой нейтроны поглощаются без последствий','Реакция, при которой каждый акт деления вызывает последующие акты деления','Реакция синтеза лёгких ядер','Реакция бета-распада с испусканием электрона'],correct:1},
+    {type:'theory',text:'Какая из перечисленных частиц НЕ является элементарной?',options:['Электрон','Нейтрино','Протон','Фотон'],correct:2},
+    {type:'theory',text:'Что такое период полураспада радиоактивного изотопа?',options:['Время, за которое распадутся все ядра образца','Время, за которое распадется половина первоначального числа ядер','Время между двумя последовательными распадами','Время жизни одного ядра до распада'],correct:1},
+    {type:'calc',text:'Дефект массы ядра равен 0,004 а.е.м. Вычислите энергию связи ядра в МэВ, считая 1 а.е.м. ≈ 931 МэВ. Ответ запишите целым числом (округлите до целых).',correct:4},
+    {type:'calc',text:'Период полураспада изотопа равен 2 суткам. Первоначально было 1000 радиоактивных ядер. Сколько ядер останется через 4 суток? Ответ — целое число.',correct:250},
+    {type:'calc',text:'Определите число нейтронов в ядре урана-235 (²³⁵₉₂U). Ответ — целое число.',correct:143},
+    {type:'calc',text:'Дефект массы ядра гелия-4 равен 0,030 а.е.м. Найдите энергию связи в МэВ (1 а.е.м. ≈ 931 МэВ). Округлите до целых.',correct:28},
+    {type:'calc',text:'Период полураспада йода-131 равен 8 суткам. Через сколько суток от первоначального количества останется 1/8? Ответ — целое число суток.',correct:24},
+    {type:'explain',text:'Объясните механизм цепной ядерной реакции деления урана. Какие условия необходимы для её поддержания?',keys:['нейтрон','делен','ядер','уран','высвобожда','последующ','критическ','масс','поддержива','условие','размножен','вызва']},
+    {type:'explain',text:'Объясните, почему энергия связи на один нуклон максимальна для ядер средней массы (в области железа) и снижается как для лёгких, так и для тяжёлых ядер.',keys:['энергия','связ','нуклон','желез','средн','масс','лёгк','тяжел','кулонов','отталкиван','протон','поверхност','эффект','максим','дель','синтез']},
+    {type:'explain',text:'Объясните различие между реакцией деления тяжёлых ядер и реакцией синтеза (термоядерной реакцией) лёгких ядер.',keys:['делен','тяжел','синтез','лёгк','термоядерн','энергия','выделя','нейтрон','высок','температур','ядро','расщеплен','соедин','различ']},
+    {type:'explain',text:'Объясните принцип работы ядерного реактора. Какова роль замедлителя, регулирующих стержней и теплоносителя?',keys:['реактор','замедлит','стержн','теплоносит','цепн','реакци','нейтрон','поглощен','регулиров','графит','вод','управл','бор','кадмий','энергия','выдел']},
+    {type:'graph',text:'Опишите, как выглядит график зависимости удельной энергии связи (энергии связи на нуклон) от массового числа A. Какова общая форма кривой, где расположен максимум, как ведут себя ветви?',keys:['массов','числ','энергия','связ','нуклон','крив','подъём','лёгк','ядер','пик','максим','желез','A≈56','постепен','снижен','тяжел','плавн','горизонталь','форм']},
+    {type:'graph',text:'Опишите график зависимости числа оставшихся радиоактивных ядер N от времени t. Какая это кривая, как она ведёт себя при t → ∞, что характеризует период полураспада на графике?',keys:['экспонент','убыв','крив','период','полураспад','врем','числ','ядер','уменьша','половин','асимптот','ноль','плавн','спада','начальн','значен','характер']},
+    {type:'graph',text:'Опишите график зависимости активности радиоактивного препарата от времени. Как он соотносится с графиком числа оставшихся ядер?',keys:['активн','врем','экспонент','убыв','пропорциональ','числ','ядер','период','полураспад','уменьша','крив','спада','начальн','активн','характер','изотоп','закон']}
+  ],
+  2: [
+    {type:'theory',text:'Что такое ядерные силы?',options:['Силы электростатического отталкивания между протонами','Силы гравитационного притяжения между нуклонами','Силы сильного взаимодействия, удерживающие нуклоны в ядре','Силы магнитного взаимодействия между нуклонами'],correct:2},
+    {type:'theory',text:'Что такое альфа-частица?',options:['Электрон, испускаемый при бета-распаде','Ядро атома гелия-4 (два протона и два нейтрона)','Квант электромагнитного излучения','Нейтральная частица без массы'],correct:1},
+    {type:'theory',text:'Что такое критическая масса делящегося вещества?',options:['Максимальная масса, при которой реакция невозможна','Масса, при которой цепная реакция становится самоподдерживающейся','Масса одного атома урана','Масса защитной оболочки реактора'],correct:1},
+    {type:'theory',text:'Какой вид радиоактивного излучения обладает наибольшей проникающей способностью?',options:['Альфа-излучение','Бета-излучение','Гамма-излучение','Протонное излучение'],correct:2},
+    {type:'theory',text:'Что происходит при бета-минус (β⁻) распаде ядра?',options:['Ядро испускает позитрон и нейтрино','Нейтрон превращается в протон с испусканием электрона и антинейтрино','Ядро испускает альфа-частицу','Ядро поглощает гамма-квант'],correct:1},
+    {type:'calc',text:'Сколько протонов в ядре углерода-14 (¹⁴₆C)? Ответ — целое число.',correct:6},
+    {type:'calc',text:'Период полураспада изотопа равен 3 часам. Первоначально было 800 радиоактивных ядер. Сколько ядер останется через 6 часов? Ответ — целое число.',correct:200},
+    {type:'calc',text:'Дефект массы ядра равен 0,005 а.е.м. Найдите энергию связи в МэВ (1 а.е.м. ≈ 931 МэВ). Округлите до целых.',correct:5},
+    {type:'calc',text:'Период полураспада равен 5 суткам. Через сколько суток от первоначального количества останется 1/4? Ответ — целое число суток.',correct:10},
+    {type:'calc',text:'Сколько всего нуклонов в ядре азота-14 (¹⁴₇N)? Ответ — целое число.',correct:14},
+    {type:'explain',text:'Объясните природу ядерных сил и их основные отличия от электромагнитных сил.',keys:['ядерн','сил','сильн','взаимодейств','коротк','действ','притяжен','заряд','независим','нуклон','протон','нейтрон','электромагнит','дальнодейств','отталкиван','кулонов','мал','радиус']},
+    {type:'explain',text:'Объясните, как организована защита от радиации на атомных электростанциях и в ядерных реакторах.',keys:['защит','радиаци','бетон','свинец','вод','толщин','поглощен','нейтрон','гамма','излучен','биолог','экран','безопасност','персонал','оболочк','герметич']},
+    {type:'explain',text:'Объясните закон радиоактивного распада. Запишите его математическую формулу и поясните смысл каждой величины.',keys:['закон','радиоактив','распад','экспонент','формула','N=N₀·2^(-t/T)','период','полураспад','начальн','числ','ядер','врем','постоян','вероятност','убыв','характер','изотоп','T₁/₂']},
+    {type:'explain',text:'Объясните, почему термоядерные реакции возможны только при чрезвычайно высоких температурах (миллионы градусов).',keys:['температур','высок','кинетическ','энергия','кулонов','барьер','отталкиван','протон','преодолен','слиян','ядро','разгон','частиц','плазма','миллион','градус','ускор']},
+    {type:'graph',text:'Опишите форму графика зависимости энергии связи на нуклон от массового числа. Укажите, где расположен максимум и как ведут себя левая и правая ветви.',keys:['форм','крив','энергия','связ','нуклон','массов','числ','подъём','пик','максим','желез','A≈56','снижен','лёгк','тяжел','плавн','волн','горб']},
+    {type:'graph',text:'Опишите график закона радиоактивного распада: зависимость числа оставшихся ядер от времени. Какова форма кривой и что означает точка, соответствующая одному периоду полураспада?',keys:['экспонент','спада','убыв','врем','числ','ядер','полураспад','половин','начальн','плавн','крив','асимптот','ноль','точк','уровен','характер','закон']},
+    {type:'graph',text:'Опишите, как выглядит кривая зависимости количества оставшихся радиоактивных ядер от времени для изотопа с коротким периодом полураспада по сравнению с изотопом, имеющим длинный период полураспада.',keys:['крут','спада','коротк','длинн','период','полураспад','крутизн','быстр','медленн','убыв','экспонент','круч','полог','сравни','изотоп','скорост','распад','наклон']}
+  ]
+};
+
+let state = {fi:'', cls:'', variant:1, currentQ:0, answers:[], timer:null, timeLeft:TIMER_SECONDS, cheatDetected:false, startTime:0};
+const $=id=>document.getElementById(id);
+const regScreen=$('regScreen'), discScreen=$('discScreen'), quizScreen=$('quizScreen'), endScreen=$('endScreen');
+const fiInput=$('fiInput'), classSelect=$('classSelect'), varSelect=$('varSelect');
+const regBtn=$('regBtn'), agreeCheck=$('agreeCheck'), startBtn=$('startBtn');
+const timerText=$('timerText'), progressBar=$('progressBar');
+const questionArea=$('questionArea'), nextBtn=$('nextBtn');
+const cheatOverlay=$('cheatOverlay');
+
+function checkReg(){regBtn.disabled=!(fiInput.value.trim().length>=3 && classSelect.value && varSelect.value);}
+fiInput.addEventListener('input',checkReg);
+classSelect.addEventListener('change',checkReg);
+varSelect.addEventListener('change',checkReg);
+regBtn.addEventListener('click',()=>{state.fi=fiInput.value.trim();state.cls=classSelect.value;state.variant=parseInt(varSelect.value);showScreen(discScreen);});
+agreeCheck.addEventListener('change',()=>{startBtn.disabled=!agreeCheck.checked;});
+startBtn.addEventListener('click',startQuiz);
+function showScreen(s){document.querySelectorAll('.screen').forEach(sc=>sc.classList.remove('active'));s.classList.add('active');}
+
+function startQuiz(){
+  state.startTime=Date.now();state.currentQ=0;state.answers=[];state.cheatDetected=false;
+  showScreen(quizScreen);renderQuestion();
+}
+
+function renderQuestion(){
+  const qs=questions[state.variant];
+  if(state.currentQ>=qs.length){finishQuiz(false);return;}
+  const q=qs[state.currentQ];const num=state.currentQ+1;const total=qs.length;
+  let badge=q.type==='theory'?'<span class="q-badge badge-theory">Теория</span>':q.type==='calc'?'<span class="q-badge badge-calc">Расчёт</span>':q.type==='explain'?'<span class="q-badge badge-explain">Объясните</span>':'<span class="q-badge badge-graph">График</span>';
+  let html=`<div class="question-num">Вопрос ${num} из ${total}</div>${badge}<div class="question-text">${q.text}</div>`;
+  if(q.type==='theory'){
+    html+='<div class="options">';q.options.forEach((o,i)=>{html+=`<div class="option" data-idx="${i}"><span>${o}</span></div>`;});html+='</div>';
+  }else if(q.type==='calc'){
+    html+='<div><input type="text" class="calc-input" id="calcAns" inputmode="numeric" placeholder="?" autocomplete="off"></div><div class="hint">Введите целое число</div>';
+  }else{
+    html+=`<textarea class="text-input" id="textAns" placeholder="${q.type==='explain'?'Ваш развёрнутый ответ...':'Опишите график словами...'}"></textarea>`;
+  }
+  questionArea.innerHTML=html;nextBtn.disabled=true;nextBtn.classList.remove('active-btn');
+  if(q.type==='theory'){
+    questionArea.querySelectorAll('.option').forEach(opt=>{
+      opt.addEventListener('click',()=>{
+        questionArea.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+        opt.classList.add('selected');nextBtn.disabled=false;nextBtn.classList.add('active-btn');
+      });
+    });
+  }else if(q.type==='calc'){
+    const inp=$('calcAns');inp.addEventListener('input',()=>{nextBtn.disabled=inp.value.trim().length===0;if(!nextBtn.disabled)nextBtn.classList.add('active-btn');else nextBtn.classList.remove('active-btn');});inp.focus();
+  }else{
+    const ta=$('textAns');ta.addEventListener('input',()=>{nextBtn.disabled=ta.value.trim().length<5;if(!nextBtn.disabled)nextBtn.classList.add('active-btn');else nextBtn.classList.remove('active-btn');});ta.focus();
+  }
+  nextBtn.onclick=submitAnswer;startTimer();
+}
+
+function startTimer(){clearInterval(state.timer);state.timeLeft=TIMER_SECONDS;updateTimerUI();state.timer=setInterval(()=>{state.timeLeft--;updateTimerUI();if(state.timeLeft<=0){clearInterval(state.timer);submitAnswer(true);}},1000);}
+function updateTimerUI(){const t=state.timeLeft;timerText.textContent=t+' с';const pct=(t/TIMER_SECONDS)*100;progressBar.style.width=pct+'%';if(t>60){progressBar.style.background='var(--blue)';timerText.style.color='var(--blue)';}else if(t>30){progressBar.style.background='var(--yellow)';timerText.style.color='var(--yellow)';}else{progressBar.style.background='var(--red)';timerText.style.color='var(--red)';}}
+
+function submitAnswer(timedOut=false){
+  clearInterval(state.timer);const q=questions[state.variant][state.currentQ];let answer=null,selected=null;
+  if(q.type==='theory'){const sel=questionArea.querySelector('.option.selected');if(sel){selected=parseInt(sel.dataset.idx);answer=sel.querySelector('span').textContent;}else{selected=-1;answer='(нет ответа)';}}
+  else if(q.type==='calc'){const inp=$('calcAns');answer=inp?inp.value.trim():'';selected=answer===''?null:answer;}
+  else{const ta=$('textAns');answer=ta?ta.value.trim():'';selected=answer;}
+  state.answers.push({qIndex:state.currentQ,type:q.type,answer:answer,selected:selected,timedOut:timedOut});
+  state.currentQ++;renderQuestion();
+}
+
+function evaluateAnswers(){
+  const qs=questions[state.variant];let score=0;const details=[];
+  state.answers.forEach((a,i)=>{
+    const q=qs[i];let correct=false,matchInfo='';
+    if(q.type==='theory')correct=(a.selected===q.correct);
+    else if(q.type==='calc')correct=(parseInt(a.answer)===q.correct);
+    else if(q.type==='explain'||q.type==='graph'){
+      const text=(a.answer||'').toLowerCase();let mc=0;const nd=q.keys.length;
+      q.keys.forEach(k=>{if(text.includes(k.toLowerCase()))mc++;});
+      correct=(mc/nd)>=0.4;matchInfo=`${mc}/${nd}`;
+    }
+    if(correct)score++;
+    details.push({q:i,type:q.type,correct:correct,matchInfo:matchInfo});
+  });
+  return{score,total:qs.length,details};
+}
+
+function finishQuiz(isCheat){
+  clearInterval(state.timer);state.cheatDetected=isCheat;showScreen(endScreen);
+  const result=evaluateAnswers();const attemptType=isCheat?'anticheated':'normal';const score=isCheat?0:result.score;
+  $('resFI').textContent=state.fi;$('resClass').textContent=state.cls;$('resVar').textContent=state.variant;$('resScore').textContent=score;$('resType').textContent=attemptType;$('resJSON').textContent=JSON.stringify({answers:state.answers,evaluation:result,timestamp:new Date().toISOString()});
+  const payload={fi:state.fi,cls:state.cls,variant:state.variant,score:score,total:result.total,type:attemptType,answers:state.answers,details:result.details,timestamp:new Date().toISOString(),duration:Math.round((Date.now()-state.startTime)/1000)};
+  fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(()=>{$('endSpinner').style.display='none';$('endTitle').textContent='Тест завершён';$('endMsg').textContent='Результаты сохранены в системе.';$('endMsg').style.color='var(--text-dim)';})
+  .catch(()=>{$('endSpinner').style.display='none';$('endTitle').textContent='Завершено';$('endMsg').textContent='Результаты сохранены локально.';});
+}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!state.cheatDetected&&quizScreen.classList.contains('active')){cheatOverlay.classList.add('active');setTimeout(()=>finishQuiz(true),500);}});
+window.addEventListener('blur',()=>{if(!state.cheatDetected&&quizScreen.classList.contains('active')){cheatOverlay.classList.add('active');setTimeout(()=>finishQuiz(true),500);}});
+window.addEventListener('beforeunload',(e)=>{if(quizScreen.classList.contains('active')){e.preventDefault();e.returnValue='';}});
+</script>
+</body>
+</html>
